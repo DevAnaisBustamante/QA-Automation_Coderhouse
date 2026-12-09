@@ -1,51 +1,79 @@
 # QA Automation Playwright
 
-Proyecto base de automatizacion de pruebas desarrollado con TypeScript y Playwright Test.
+Suite de pruebas funcionales automatizadas con TypeScript y Playwright Test.
 
-## Tecnologias
+## Aplicación bajo prueba
 
-- Node.js
-- TypeScript
-- Playwright Test
+[SauceDemo](https://www.saucedemo.com/) es una aplicación de práctica para probar flujos de autenticación, catálogo de productos y carrito de compras.
+
+## Cobertura
+
+La suite incluye los siguientes escenarios:
+
+- **Smoke test:** comprueba que la página inicial cargue y que el título y el botón de inicio de sesión estén visibles.
+- **Inicio de sesión exitoso:** inicia sesión con un usuario de prueba y valida la navegación al inventario.
+- **Agregar producto al carrito:** agrega un producto y verifica que el enlace del carrito refleje una unidad.
+- **Inicio de sesión inválido:** envía credenciales incorrectas y valida que aparezca el mensaje de error.
+
+Los tests parten de una navegación limpia y no dependen de que otros escenarios se ejecuten primero. La configuración ejecuta la suite en Chromium y Firefox.
+
+## Suite adicional: TodoMVC
+
+[TodoMVC](https://demo.playwright.dev/todomvc/) se prueba de forma independiente en [todomvc.spec.ts](./qa-automation-playwright/tests/todomvc.spec.ts). Esta suite comprueba que la aplicación cargue, permite crear tareas y valida que una tarea pueda marcarse como completada. No requiere credenciales.
 
 ## Requisitos
 
-- Node.js 18 o superior
+- Node.js 20 o superior
 - npm
 
-## Instalacion
+## Instalación
 
-Desde la raiz del repositorio, ubicarse primero en la carpeta del proyecto:
+Desde la raíz del repositorio, entra en la carpeta del proyecto:
 
 ```bash
 cd qa-automation-playwright
 ```
 
-Luego, instalar las dependencias y los navegadores de Playwright:
+Instala las dependencias y los navegadores configurados:
 
 ```bash
 npm install
 npx playwright install chromium firefox
 ```
 
-## Ejecutar las pruebas
+## Ejecución
 
-Ejecutar estos comandos desde `qa-automation-playwright/`:
+Ejecuta toda la suite:
+
+```bash
+npx playwright test
+```
+
+También puedes usar los scripts del proyecto o abrir el navegador para ver la ejecución:
 
 ```bash
 npm test
-npx playwright test --headed
+npm run test:headed
 ```
 
-Para ejecutar el Sanity Test en un navegador determinado:
+Para ejecutar un archivo o proyecto de navegador específico:
 
 ```bash
 npx playwright test tests/sanity.spec.ts --project=chromium
 npx playwright test tests/sanity.spec.ts --project=firefox
+npx playwright test tests/functional.spec.ts
+npx playwright test tests/todomvc.spec.ts
 ```
 
-## Sanity Test
+## Datos de prueba
 
-El test `sanity.spec.ts` abre la pagina inicial de `https://www.saucedemo.com`, verifica que la URL sea correcta y confirma que el titulo `Swag Labs` y el boton `Login` sean visibles.
+El flujo de autenticación utiliza las credenciales públicas de demostración de SauceDemo:
 
-Las capturas de pantalla de ejecuciones fallidas se guardan automaticamente en `test-results/`.
+- Usuario: `standard_user`
+- Contraseña: `secret_sauce`
+
+No se utilizan credenciales privadas ni sensibles.
+
+## Resultados
+
+Playwright guarda los resultados de ejecución en `test-results/` y el reporte HTML en `playwright-report/`. Ambos directorios están excluidos del control de versiones.

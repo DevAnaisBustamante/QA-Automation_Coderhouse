@@ -1,9 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-test('Sanity Test: la pagina de inicio de SauceDemo se carga correctamente', async ({ page }) => {
-  await page.goto('/');
+test('La página principal carga correctamente', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
 
-  await expect(page).toHaveURL(/saucedemo\.com\/?$/);
-  await expect(page.getByText('Swag Labs', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
+  await expect(page).toHaveURL('https://www.saucedemo.com/');
+
+  await expect(
+    page.getByText('Swag Labs')
+  ).toBeVisible();
+
+  await expect(
+    page.getByRole('button', { name: 'Login' })
+  ).toBeVisible();
 });
