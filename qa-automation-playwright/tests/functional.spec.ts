@@ -22,9 +22,7 @@ test('Agregar un producto al carrito', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Login' }).click();
 
-  await page.getByRole('button', {
-    name: 'Add to cart'
-  }).first().click();
+  await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
 
   await expect(
     page.getByTestId('shopping-cart-badge')
