@@ -6,7 +6,7 @@ export default defineConfig({
   reporter: [['list'],['html',{open: 'never'}]],
   use: {
     screenshot: 'only-on-failure',
-    trace: 'on-first-retry',
+    trace: 'retain-on-failure',
     testIdAttribute: 'data-test',
   },
   projects: [
