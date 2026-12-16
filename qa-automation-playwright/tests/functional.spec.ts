@@ -27,7 +27,7 @@ test('Agregar un producto al carrito', async ({ page }) => {
   }).first().click();
 
   await expect(
-    page.locator('.shopping_cart_link .shopping_cart_badge')
+    page.getByTestId('shopping-cart-badge')
   ).toHaveText('1');
 });
 
