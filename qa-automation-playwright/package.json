@@ -12,6 +12,8 @@
   "description": "",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.12",
+    "dotenv": "^17.2.3",
+    "typescript": "^7.1.2"
   }
 }
