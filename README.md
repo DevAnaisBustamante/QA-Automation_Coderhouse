@@ -31,7 +31,55 @@ El test [checkout.spec.ts](./qa-automation-playwright/tests/checkout.spec.ts) re
 4. Completado de los datos de checkout.
 5. Finalización de la compra y validación del mensaje de confirmación.
 
-Las etapas se organizan con `test.step()`. Los elementos del flujo se identifican con selectores `[data-test]` y `page.locator()`. El test valida la cantidad y los nombres de los productos en el carrito y el resumen, además del mensaje final de compra. Las sincronizaciones utilizan las esperas automáticas y assertions web-first de Playwright; no se usan pausas fijas.
+Las etapas se organizan con `test.step()`. El test refactorizado recibe los Page Objects desde una fixture personalizada, delega las interacciones a esas clases y conserva las assertions funcionales. Las sincronizaciones utilizan las esperas automáticas y assertions web-first de Playwright; no se usan pausas fijas.
+
+## Estructura principal
+
+```text
+qa-automation-playwright/
+├── config/
+│   └── env.ts
+├── fixtures/
+│   └── baseTest.ts
+├── pages/
+│   ├── LoginPage.ts
+│   ├── InventoryPage.ts
+│   ├── CartPage.ts
+│   ├── CheckoutPage.ts
+│   └── CheckoutCompletePage.ts
+├── tests/
+│   └── checkout.spec.ts
+├── .env.example
+├── .gitignore
+├── playwright.config.ts
+├── package.json
+└── package-lock.json
+```
+
+- `pages/` contiene las clases Page Object. Cada clase recibe `Page`, centraliza sus locators y expone acciones descriptivas.
+- `fixtures/baseTest.ts` usa `test.extend()` para instanciar y entregar los Page Objects mediante `use()`.
+- `config/env.ts` carga `.env`, proporciona defaults para `BASE_URL` y `TODO_URL`, y exige `QA_USER` y `QA_PASSWORD`.
+- `tests/` contiene escenarios y assertions; el checkout refactorizado no usa selectores directos.
+
+## Configuración de entorno
+
+Copia el archivo de ejemplo:
+
+```bash
+cd qa-automation-playwright
+copy .env.example .env
+```
+
+En PowerShell, `copy` funciona como alias de `Copy-Item`. También puedes crear `.env` manualmente. Las variables disponibles son:
+
+- `BASE_URL`: URL base de la aplicación. Por defecto, `https://www.saucedemo.com`.
+- `QA_USER`: usuario de prueba. Obligatoria.
+- `QA_PASSWORD`: contraseña de prueba. Obligatoria.
+- `TODO_URL`: URL de TodoMVC. Por defecto, `https://demo.playwright.dev/todomvc/`.
+
+Los datos del checkout (`firstName`, `lastName` y `postalCode`) están actualmente definidos en `data/CheckoutData.ts`, no se leen desde variables de entorno.
+
+El archivo `.env` está excluido por `.gitignore`. No publiques credenciales reales ni secretos.
 
 ## Requisitos
 
@@ -100,12 +148,19 @@ El análisis y las capturas están en [diagnostico-preentrega-3.md](./qa-automat
 
 ## Datos de prueba
 
-El flujo de autenticación utiliza las credenciales públicas de demostración de SauceDemo:
+Las credenciales se proporcionan mediante `QA_USER` y `QA_PASSWORD`. Para SauceDemo puedes usar las credenciales públicas de demostración:
 
 - Usuario: `standard_user`
 - Contraseña: `secret_sauce`
 
-No se utilizan credenciales privadas ni sensibles.
+No publiques credenciales reales ni sensibles. Los datos de checkout están definidos en `data/CheckoutData.ts`.
+
+## Refactorización del Módulo 4
+
+1. Se seleccionó el flujo E2E `checkout.spec.ts`, que conserva login, selección de dos productos, carrito, datos de checkout y confirmación.
+2. Antes, el test repetía navegación, relleno de formularios, clics y selectores `[data-test]` directamente en el escenario.
+3. Se crearon `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage` y `CheckoutCompletePage`. La fixture `baseTest.ts` utiliza `test.extend()` para proporcionar estos recursos.
+4. El test ahora expresa pasos y validaciones, mientras las acciones de interfaz quedan encapsuladas. `playwright.config.ts` usa `baseURL`; las credenciales se leen desde variables de entorno mediante `config/env.ts`, mientras los datos del checkout están definidos en `data/CheckoutData.ts`.
 
 ## Resultados
 
